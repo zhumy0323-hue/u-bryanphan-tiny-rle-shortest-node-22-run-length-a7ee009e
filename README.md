@@ -6,7 +6,7 @@
 
 ## What
 
-A 179-byte Node 22 program (`main.ts`, standard library only, no network) that run-length encodes uppercase strings: `AAABBC` becomes `3A2B1C`. It reads every `/input/<id>.in` file — first line `T`, then `T` non-empty uppercase ASCII strings — and writes the encoded lines to `/output/<id>.out`.
+A 167-byte Node 22 program (`main.ts`, standard library only, no network) that run-length encodes uppercase strings: `AAABBC` becomes `3A2B1C`. It reads every `/input/<id>.in` file — first line `T`, then `T` non-empty uppercase ASCII strings — and writes the encoded lines to `/output/<id>.out`.
 
 ## Why
 
@@ -14,7 +14,7 @@ This is an entry for the make.fun competition "Tiny RLE: Shortest Node 22 Run-Le
 
 ## How
 
-One whole-text regular-expression replace does all the work. The pattern `/\d+\s|(\w)\1*/g` matches either the leading count line (digits plus whitespace), which the callback replaces with an empty string, or a maximal run of the same word character, which it replaces with the run length followed by the character. Newlines between strings are untouched, so line structure is preserved without splitting, mapping, or joining. A single default `fs` import plus `readdirSync`/`readFileSync`/`writeFileSync` handles every input file, and a template literal coerces the read buffer to a string more cheaply than an encoding argument.
+One whole-text regular-expression replace does all the work. The pattern `/\d+\s|(\w)\1*/g` matches either the leading count line (digits plus whitespace), which the callback replaces with an empty string, or a maximal run of the same word character, which it replaces with the run length followed by the character. Newlines between strings are untouched, so line structure is preserved without splitting, mapping, or joining. `globSync('/input/*')` yields full input paths, so `readFileSync` needs no path joining and the output name is one `slice(7,-2)` away; a template literal coerces the read buffer to a string more cheaply than an encoding argument.
 
 Run it the way the grader does:
 
